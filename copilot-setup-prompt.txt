@@ -1,0 +1,668 @@
+I have added a new automated QA workspace to this repository
+under qa-workspace/.
+
+This workspace is designed to improve our existing automated
+QA workflow by combining deterministic scripts with AI-driven
+analysis, application exploration, Playwright test authoring
+and failure diagnosis.
+
+Your task is to onboard, configure and prepare this workspace
+for use with our existing QA automation repository.
+
+We are currently in the setup phase. Do not execute a real
+ticket yet.
+
+============================================================
+1. UNDERSTAND THE WORKSPACE
+============================================================
+
+Start by reading:
+
+- qa-workspace/CLAUDE.md
+- qa-workspace/CONTEXT.md
+- qa-workspace/setup/prerequisites.md
+- qa-workspace/setup/questionnaire.md
+- qa-workspace/qa-context/CONTEXT.md
+- qa-workspace/qa-context/discovery.md
+- qa-workspace/shared/run.md
+
+Understand the workspace architecture, stage contracts,
+dependencies, onboarding requirements and quality rules.
+
+Follow the workspace's selective context-loading methodology
+throughout this process. Load additional references only when
+needed for the current task.
+
+The workspace was designed using the Interpretable Context
+Methodology and is intended to operate primarily through
+GitHub Copilot CLI.
+
+Although some instruction files are named CLAUDE.md, treat
+them as agent instructions applicable to Copilot.
+
+============================================================
+2. UNDERSTAND OUR CURRENT WORKFLOW
+============================================================
+
+Our current QA workflow consists of:
+
+1. Receiving a single Azure DevOps work item ID.
+2. Retrieving its description, acceptance criteria, tags,
+   state and linked pull requests.
+3. Creating an isolated Git worktree for the ticket.
+4. Identifying the corresponding web application.
+5. Inspecting relevant application repositories and PRs.
+6. Exploring the deployed web application.
+7. Writing durable Playwright tests.
+8. Creating or updating Page Object Models as necessary.
+9. Executing the tests locally using Chromium.
+10. Diagnosing failures.
+11. Repairing test defects without weakening assertions.
+12. Drafting application defects for QA review.
+13. Integrating completed work into a shared daily GitHub
+    pull request.
+
+Our automation stack is:
+
+- TypeScript
+- npm
+- Playwright Test
+- Chromium
+- Git
+- GitHub
+- Azure DevOps
+- Azure CLI
+- GitHub Copilot CLI
+
+We already have:
+
+- An existing ADO ticket retrieval script.
+- An existing authentication/login helper.
+- An existing test data seeder.
+- An existing Playwright automation framework.
+- Existing POM, naming and tagging conventions.
+- An existing automation workflow implemented through
+  scripts.
+
+Some additional capabilities may already exist within
+those scripts. Discover them before proposing replacements.
+
+============================================================
+3. INVENTORY EXISTING AUTOMATION
+============================================================
+
+Before asking me onboarding questions, inspect the existing
+repository and understand its architecture.
+
+Inspect relevant files, including:
+
+- package.json and npm scripts
+- Playwright configuration
+- TypeScript configuration
+- Existing automation scripts
+- Repository documentation
+- Existing agent instructions and skills
+- Representative test specifications
+- Page Object Models
+- Fixtures
+- Authentication helpers
+- Test data seeders
+- Environment configuration
+- Git and worktree management scripts
+- CI/CD definitions, if present
+- Reporting and artifact collection mechanisms
+
+Use targeted searches and representative samples.
+Avoid loading the entire repository into context.
+
+Determine whether the following capabilities already exist:
+
+- Azure DevOps ticket retrieval
+- Acceptance criteria extraction
+- Linked PR discovery
+- Application identification through ADO tags
+- Environment selection through work item state
+- Git worktree creation and cleanup
+- Branch creation and synchronization
+- Application repository cloning
+- Application repository synchronization
+- Dependency installation
+- Browser session management
+- Authentication
+- Test data preparation and cleanup
+- Test execution
+- Failure artifact collection
+- Failure classification
+- Automated test repair
+- Performance instrumentation
+- Daily branch management
+- GitHub pull request creation and updates
+
+For each capability, identify:
+
+- Whether it exists.
+- Its implementation file or files.
+- How it is invoked.
+- Its inputs and outputs.
+- Its dependencies.
+- Whether it can be reused independently.
+- Whether it requires adaptation.
+- Whether it is coupled to the existing workflow.
+- Whether an implementation is missing.
+
+Classify each capability as:
+
+REUSE
+ADAPT
+MISSING
+UNKNOWN
+
+Produce a concise automation gap analysis.
+
+Do not assume a capability is missing simply because it
+does not have a dedicated script. It may be implemented
+inside another script.
+
+Do not execute unfamiliar scripts solely to discover
+their behavior. Inspect their implementation first.
+
+============================================================
+4. PRESERVE AND REUSE EXISTING INFRASTRUCTURE
+============================================================
+
+Prefer existing implementations whenever they meet the
+workspace requirements.
+
+Do not create duplicate implementations of existing
+functionality.
+
+Do not replace our current automation framework.
+
+Do not introduce a new POM architecture, naming convention,
+fixture strategy, authentication mechanism or test data
+strategy without demonstrating why the existing one is
+insufficient.
+
+If an existing script performs several responsibilities,
+identify whether individual operations can be reused or
+extracted with minimal changes.
+
+Prefer deterministic scripts for:
+
+- API retrieval
+- Git operations
+- Worktree management
+- Repository preparation
+- Dependency installation
+- Test execution
+- Artifact collection
+- Performance measurements
+- Pull request management
+
+Reserve AI-driven work primarily for:
+
+- Requirements interpretation
+- Codebase impact analysis
+- Application exploration
+- Test design
+- Test authoring
+- Failure diagnosis
+- Test repair
+- Defect documentation
+
+Avoid using AI reasoning for operations that can be
+performed reliably by conventional code.
+
+============================================================
+5. APPLICATION AND ENVIRONMENT CONFIGURATION
+============================================================
+
+The QA automation repository is separate from the
+application repositories.
+
+The workspace must support multiple web applications.
+
+Applications may have:
+
+- A single monorepo.
+- Separate frontend and backend repositories.
+- Multiple related repositories.
+
+Application repositories are hosted on GitHub.
+
+Application identification is based on Azure DevOps
+work item tags.
+
+Environment selection should be configurable according
+to Azure DevOps work item state.
+
+Our initial expected mappings are:
+
+- Ready to Test -> DEV
+- Reado to Test QA/UAT -> TEST
+
+Verify the exact spelling of these states against available
+configuration or Azure DevOps metadata. In particular,
+confirm whether "Reado" is the actual configured state.
+
+Do not silently correct or approximate state names.
+
+Application repositories may already exist locally.
+If they do, reuse them.
+
+Otherwise, support cloning them on demand into a shared,
+Git-ignored directory.
+
+Application source repositories must be treated as
+read-only during QA automation.
+
+Avoid cloning application repositories independently
+for every ticket or worktree.
+
+Do not assume access to any application repository
+until its configuration and permissions are verified.
+
+============================================================
+6. DISCOVER OUR TEST AUTOMATION CONVENTIONS
+============================================================
+
+Inspect representative existing tests and determine:
+
+- Test directory structure.
+- POM directory structure.
+- Test naming conventions.
+- Tagging conventions.
+- Locator strategies.
+- Fixture usage.
+- Authentication patterns.
+- Test isolation patterns.
+- Test data preparation.
+- Test data cleanup.
+- Assertion conventions.
+- Shared utilities.
+- Existing accessibility testing patterns.
+- Environment configuration.
+- Existing timeout and retry policies.
+- Test reporting conventions.
+- How targeted specs are executed.
+
+Identify the best existing examples and reference their
+actual file paths.
+
+Distinguish documented team standards from patterns
+inferred from existing code.
+
+If conventions are inconsistent, identify the
+inconsistencies and ask for clarification.
+
+Prepare the proposed conventions for QA review during
+onboarding.
+
+============================================================
+7. VALIDATE PREREQUISITES AND SKILLS
+============================================================
+
+Review:
+
+- qa-workspace/prerequisites/CONTEXT.md
+- qa-workspace/setup/prerequisites.md
+- qa-workspace/skills/setup.md
+
+Verify whether the required tools are installed,
+available and appropriately configured.
+
+Check existing tools before proposing installations.
+
+The selected skills are:
+
+1. Microsoft Playwright CLI
+2. Currents Playwright Best Practices
+
+These skills are intended to provide browser exploration,
+debugging, test authoring and Playwright-specific guidance.
+
+Determine whether equivalent skills are already installed
+or bundled in this repository.
+
+Verify the selected skill installation instructions
+against their official sources.
+
+Identify any missing prerequisites or permissions.
+
+Do not install global dependencies, download external
+repositories or modify machine-level configuration
+without first presenting the required actions.
+
+Do not duplicate existing dependencies.
+
+Never expose credentials, authentication tokens,
+browser storage state or sensitive environment values
+in generated documentation or reports.
+
+============================================================
+8. PERFORMANCE IS A PRIMARY OBJECTIVE
+============================================================
+
+Our existing automated workflow is too slow.
+
+The original implementation does not have sufficient
+per-stage timing instrumentation.
+
+A replacement implementation has demonstrated approximate
+execution times of:
+
+- 14 minutes for simpler applications or tickets.
+- 40 to 80 minutes for complex applications or tickets
+  containing 20 or more acceptance criteria, particularly
+  when accessibility requirements are involved.
+
+These are historical observations, not guaranteed
+benchmarks.
+
+Exploration and test authoring appear to be the most
+expensive activities, especially accessibility work.
+
+Inspect the existing implementation for potential
+performance bottlenecks, including:
+
+- Repeated application exploration.
+- Repeated authentication.
+- Repeated test data setup.
+- Repeated repository cloning.
+- Repeated dependency installation.
+- Excessive context loading.
+- Repeated reading of unchanged source files.
+- Unnecessary browser restarts.
+- Excessive browser snapshots.
+- Repeated accessibility scans of unchanged page states.
+- Unnecessary execution of unrelated tests.
+- Sequential operations that could safely run concurrently.
+- AI calls used for deterministic operations.
+- Repeated execution of completed workflow stages.
+
+Distinguish observed bottlenecks from hypotheses.
+
+The workspace should eventually measure:
+
+- Total wall-clock execution time.
+- Time spent in each stage.
+- Exploration time.
+- Test authoring time.
+- Accessibility-specific exploration time.
+- Accessibility-specific authoring time.
+- Test execution time.
+- Failure diagnosis time.
+- Repair time.
+- Number of repair attempts.
+- Number of acceptance criteria.
+- Number of accessibility-related acceptance criteria.
+
+Identify whether sufficient instrumentation already
+exists and recommend the smallest changes needed to
+collect these measurements reliably.
+
+Performance improvements must preserve test quality,
+coverage, determinism and failure visibility.
+
+============================================================
+9. NON-NEGOTIABLE TEST QUALITY REQUIREMENTS
+============================================================
+
+Preserve these requirements when configuring the workspace.
+
+- Every acceptance criterion must be accounted for.
+- Missing or ambiguous acceptance criteria must stop
+  the workflow and trigger clarification.
+- Application implementation alone must never determine
+  expected behavior.
+- Negative, boundary and edge cases should be included
+  when relevant.
+- Accessibility requirements must be preserved.
+- Manual verification gaps must remain visible.
+- Tests must produce deterministic assertion-based results.
+- Existing POMs and reusable helpers should be leveraged.
+- Tests must not depend on arbitrary execution order.
+- Test plans do not require routine human approval.
+
+Failures must be classified using evidence as:
+
+- spec-bug
+- app-bug
+- env-error
+
+If evidence is insufficient, escalate to QA without
+guessing the classification.
+
+For spec-bug failures, allow a default maximum of three
+autonomous repair attempts after the initial execution.
+
+Never repair a test by:
+
+- Removing required assertions.
+- Weakening assertions.
+- Accepting incorrect application behavior.
+- Skipping failing tests.
+- Masking failures through retries.
+- Arbitrarily increasing timeouts.
+- Reducing acceptance criteria coverage.
+
+Confirmed application defects must preserve the failing
+test and produce a draft Azure DevOps bug for QA review
+and subsequent handoff to the Product Owner.
+
+Do not automatically publish Azure DevOps bugs.
+
+============================================================
+10. GIT AND DAILY PULL REQUEST STRATEGY
+============================================================
+
+Each ADO ticket must be isolated in its own Git worktree.
+
+The QA team shares a single daily GitHub pull request.
+
+Multiple QA engineers may contribute to the same daily
+branch.
+
+Inspect the existing branch naming and integration
+strategy before proposing changes.
+
+The intended workflow must support:
+
+- Isolated ticket worktrees.
+- Reuse of the existing daily branch.
+- Safe integration of completed ticket changes.
+- Concurrent contributions from other QA engineers.
+- Revalidation of affected tests after integration.
+- Preservation of existing PR descriptions and summaries.
+- Inclusion of confirmed failing application-bug specs.
+- Clear reporting of known failures.
+- No force pushes.
+- No automatic merging of the daily PR.
+
+A successfully delivered ticket may contain a correctly
+failing test that exposes a confirmed application defect.
+
+Test result and delivery status are separate concepts.
+
+============================================================
+11. RUN THE WORKSPACE ONBOARDING QUESTIONNAIRE
+============================================================
+
+After completing repository discovery and the automation
+inventory, follow:
+
+qa-workspace/setup/questionnaire.md
+
+Derive as many answers as possible from the existing
+repository and available configuration.
+
+Present the eight onboarding questions together in a
+single conversational pass.
+
+For each question:
+
+- Show the proposed answer.
+- Identify the evidence used to derive it.
+- Reference the relevant repository files.
+- Identify any uncertainty.
+- Ask me only for missing information or corrections.
+
+Present the automation gap analysis alongside the
+questionnaire.
+
+Allow me to accept the proposed configuration and provide
+corrections in one response.
+
+Wait for my answers before applying configuration changes.
+
+After I respond:
+
+- Populate the workspace configuration placeholders.
+- Update the team configuration references.
+- Update the reviewed QA conventions.
+- Verify all 17 configuration placeholders are resolved.
+- Verify the application and environment mappings.
+- Verify all workspace references.
+- Verify that machine-specific data and secrets are
+  excluded from tracked files.
+- Preserve the seven-stage workflow.
+
+Only request additional information if something
+remains unresolved.
+
+============================================================
+12. CONFIGURE GITHUB COPILOT INTEGRATION
+============================================================
+
+After onboarding, inspect the repository's existing
+GitHub Copilot instructions.
+
+Integrate the workspace routing instructions into the
+appropriate repository-level instruction files.
+
+Preserve existing instructions and conventions.
+
+The intended conversational triggers are:
+
+- qa setup
+- qa status
+- qa <ticket-id>
+
+Ensure Copilot knows where to find the workspace,
+how to route tasks and which instructions to load.
+
+Use the instruction files under qa-workspace/ as the
+canonical workflow definitions.
+
+Avoid duplicating the entire workflow inside global
+Copilot instructions.
+
+Verify that the instructions are compatible with our
+installed Copilot CLI environment.
+
+Clearly distinguish conversational triggers from actual
+executable commands or registered CLI commands.
+
+============================================================
+13. SCOPE OF THIS SETUP SESSION
+============================================================
+
+During this setup session, you may:
+
+- Inspect the existing repository.
+- Inspect existing scripts and configuration.
+- Perform read-only prerequisite checks.
+- Review available authenticated metadata where needed.
+- Identify reusable automation.
+- Conduct the onboarding questionnaire.
+- Configure the workspace after receiving my answers.
+- Integrate repository-level Copilot instructions.
+- Add necessary Git ignore entries without removing
+  existing entries.
+- Produce an implementation gap analysis.
+- Recommend an implementation plan.
+
+During this setup session, do not:
+
+- Execute a real ticket.
+- Create a ticket worktree.
+- Run application tests.
+- Seed application data.
+- Modify existing test specifications or POMs.
+- Rewrite existing automation scripts.
+- Implement missing orchestration scripts.
+- Modify application source code.
+- Commit or push changes.
+- Create or update pull requests.
+- Create or modify Azure DevOps work items.
+- Delete or replace existing functionality.
+
+Do not expand implementation scope beyond onboarding
+and workspace integration.
+
+============================================================
+14. EXPECTED DELIVERABLES
+============================================================
+
+When setup is complete, provide:
+
+1. Repository discovery summary.
+
+2. Existing automation inventory with REUSE, ADAPT,
+   MISSING and UNKNOWN classifications.
+
+3. Configured QA workspace.
+
+4. Verified placeholder coverage.
+
+5. Tool and skill readiness report.
+
+6. Summary of files created or modified.
+
+7. Performance bottleneck hypotheses, clearly separated
+   from measured findings.
+
+8. An implementation gap analysis identifying what is
+   still required for reliable end-to-end automation.
+
+9. A prioritized implementation plan for missing
+   capabilities, favoring the smallest viable changes
+   and maximum reuse of existing code.
+
+10. Instructions for running our first controlled
+    pilot ticket without publishing changes externally.
+
+11. Any remaining blockers, assumptions or risks.
+
+Save the automation inventory and implementation gap
+analysis as local Markdown reports under:
+
+qa-workspace/setup/reports/
+
+Exclude these reports from Git by default, since they
+may contain machine-specific information.
+
+Do not claim the workflow is operational merely because
+the documentation and configuration are complete.
+
+Distinguish between:
+
+- Configured and verified.
+- Configured but untested.
+- Missing implementation.
+- Blocked by an external dependency.
+
+============================================================
+BEGIN
+============================================================
+
+Start with workspace discovery and read-only repository
+inspection.
+
+Continue autonomously through the discovery activities.
+
+Your first checkpoint with me should contain the
+automation inventory, preliminary gap analysis and
+the proposed onboarding questionnaire answers.
+
+Do not begin implementing missing automation yet.
